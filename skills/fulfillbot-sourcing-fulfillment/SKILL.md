@@ -1,11 +1,11 @@
 ---
-name: fulfillbot
-description: Use when the user wants to check or manage their Fulfillbot account (wallet, products, stock, dropship orders, purchase orders, shipments, sourcing requests or quotes) through the Fulfillbot MCP tools or API.
+name: fulfillbot-sourcing-fulfillment
+description: Use when the user wants to work with their Fulfillbot (fulfillbot.com) account for product sourcing and order fulfillment, such as checking the wallet, products and inventory, mapping store SKUs, placing dropshipping orders, following purchase orders, quotes and sourcing requests, or requesting bulk shipments, through the Fulfillbot MCP tools or API.
 ---
 
 # Fulfillbot
 
-Fulfillbot sources products, keeps them in our warehouse and ships the orders from the user's stores.
+Fulfillbot (fulfillbot.com) sources products for online sellers, keeps them in our warehouse, and ships dropshipping orders from the user's stores (such as Shopify and WooCommerce) as well as bulk shipments.
 
 ## Connecting
 

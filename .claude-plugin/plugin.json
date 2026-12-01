@@ -1,9 +1,24 @@
 {
   "name": "fulfillbot",
-  "description": "Check stock, place dropship orders and follow shipments in your Fulfillbot account. Includes the Fulfillbot skill and MCP server (sign in with your Fulfillbot account).",
-  "author": { "name": "Fulfillbot", "url": "https://fulfillbot.com" },
-  "homepage": "https://docs.fulfillbot.com/developers/mcp",
-  "repository": "https://github.com/fulfillbot/skills",
+  "description": "Source products, manage inventory and fulfill dropshipping and bulk orders from your Fulfillbot (fulfillbot.com) account. Includes the Fulfillbot sourcing and fulfillment skill and MCP server; sign in with your Fulfillbot account.",
+  "author": {
+    "name": "Fulfillbot",
+    "url": "https://fulfillbot.com"
+  },
+  "homepage": "https://fulfillbot.com",
+  "repository": "https://github.com/fulfillbot/sourcing-fulfillment-mcp",
   "license": "MIT",
-  "keywords": ["fulfillbot", "dropshipping", "fulfillment", "sourcing", "mcp"]
+  "keywords": [
+    "fulfillbot",
+    "product-sourcing",
+    "order-fulfillment",
+    "dropshipping",
+    "inventory",
+    "purchase-orders",
+    "warehousing",
+    "ecommerce",
+    "shopify",
+    "woocommerce",
+    "mcp"
+  ]
 }
