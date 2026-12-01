@@ -1,0 +1,17 @@
+{
+  "name": "fulfillbot",
+  "owner": {
+    "name": "Fulfillbot",
+    "url": "https://fulfillbot.com"
+  },
+  "metadata": {
+    "description": "Fulfillbot for Claude Code: the Fulfillbot skill and MCP server."
+  },
+  "plugins": [
+    {
+      "name": "fulfillbot",
+      "source": "./",
+      "description": "Check stock, place dropship orders and follow shipments in your Fulfillbot account. Includes the Fulfillbot skill and MCP server (sign in with your Fulfillbot account)."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "fulfillbot",
+  "description": "Check stock, place dropship orders and follow shipments in your Fulfillbot account. Includes the Fulfillbot skill and MCP server (sign in with your Fulfillbot account).",
+  "author": { "name": "Fulfillbot", "url": "https://fulfillbot.com" },
+  "homepage": "https://docs.fulfillbot.com/developers/mcp",
+  "repository": "https://github.com/fulfillbot/skills",
+  "license": "MIT",
+  "keywords": ["fulfillbot", "dropshipping", "fulfillment", "sourcing", "mcp"]
+}

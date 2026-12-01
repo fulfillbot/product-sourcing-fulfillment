@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fulfillbot": {
+      "type": "http",
+      "url": "https://api.fulfillbot.com/mcp"
+    }
+  }
+}

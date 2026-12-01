@@ -1,0 +1,86 @@
+---
+name: fulfillbot
+description: Use when the user wants to check or manage their Fulfillbot account (wallet, products, stock, dropship orders, purchase orders, shipments, sourcing requests or quotes) through the Fulfillbot MCP tools or API.
+---
+
+# Fulfillbot
+
+Fulfillbot sources products, keeps them in our warehouse and ships the orders from the user's stores.
+
+## Connecting
+
+- MCP server (recommended): `https://api.fulfillbot.com/mcp`. ChatGPT and Claude connect by signing in, and the user chooses the permissions on the sign-in page. Developer tools send the user's API key in `Authorization: Bearer <key>`.
+- REST API: `https://api.fulfillbot.com/v1`, with an API key. Set-up guide and tools: https://docs.fulfillbot.com/developers/mcp
+- The tools you see depend on the permissions. If a tool you need is missing, ask the user to create a key with that permission in Settings → API access, or, for a sign-in connection, to disconnect the app there and connect it again with more permissions.
+
+## Rules
+
+- Money is in integer cents (fields ending in Cents) of the currency given, usually USD; product reference prices are CNY. Times are UTC.
+- Before create_order, call preview_order with the same order, tell the user the shipping option, the shipping estimate, the fees and any problems, and only after they agree call create_order with the previewToken it returned. If create_order returns preview_changed, preview again and ask again.
+- Ask the user before calling any tool that changes data (the ones that are not read-only): creating, changing or cancelling orders; requesting, cancelling or confirming shipments; submitting requests; mapping SKUs.
+- Charges: Creating an order doesn't charge your wallet. When the order has no problems, we reserve its stock and hold the estimated shipping and handling fee from your available balance. When our warehouse weighs the parcel, the shipping and handling fee is charged to your wallet automatically. If auto purchase is on and an order is short of stock, we place and pay for a purchase order automatically, within the limits you set. Confirming a shipment doesn't charge your wallet. It creates an amount due that you pay separately.
+- idempotencyKey: make up a new unique value for each new action, and reuse the same value only when retrying that action after a timeout or error.
+- Errors start with a code; rely on it. Codes ending in _changed mean the data changed: read it again before retrying. For rate_limited, wait retryAfterSeconds.
+- status values are stable codes; fields ending in Label are text for display.
+- Paying purchase orders from the wallet, topping up, and accepting or declining quotes are done in the portal; there are no tools for them.
+
+## Common tasks
+
+### Check stock and place an order
+
+1. `list_inventory` or `list_products` to find the product.
+2. `preview_order` with the order. Show the user the shipping option, the estimate, the fees, any problems and any stock shortages.
+3. After the user agrees, `create_order` with the same order, a new idempotencyKey and the previewToken.
+
+### Fix an order that needs attention
+
+1. `get_order` and read its problems.
+2. `update_order` with the whole corrected order (fields left out are cleared), or `cancel_order` if the user wants to drop it.
+
+### Ship goods from stock
+
+1. `estimate_shipment` to compare shipping options.
+2. `create_shipment` after the user picks one. We review it and send a freight quote; the shipment then has status PENDING_CONFIRMATION.
+3. Show the user the quote from `get_shipment`, and call `confirm_shipment` only after they agree.
+
+### Source new products or restock
+
+1. `create_sourcing_request` for new products, `create_reorder_request` to restock products at agreed prices.
+2. Follow it with `get_request`; our quotes appear in `list_quotes`. The user accepts a quote in the portal.
+
+### Check the wallet
+
+`get_wallet` for the balance, `list_wallet_ledger` for transactions, `list_wallet_top_ups` for top-ups.
+
+## Tools
+
+| Tool | What it does | Permission | Changes data |
+|---|---|---|---|
+| `get_me` | Get the customer and API key for this request | any key | No |
+| `get_wallet` | Get the wallet balance | `wallet:read` | No |
+| `list_wallet_ledger` | List wallet transactions | `wallet:read` | No |
+| `list_wallet_top_ups` | List top-ups | `wallet:read` | No |
+| `list_products` | List your products | `catalog:read` | No |
+| `get_product` | Get one of your products | `catalog:read` | No |
+| `create_sku_mapping` | Map your SKU to one of your products | `catalog:write` | Yes |
+| `list_inventory` | List your stock | `catalog:read` | No |
+| `list_orders` | List orders | `orders:read` | No |
+| `get_order` | Get an order | `orders:read` | No |
+| `preview_order` | Check a new order without saving it | `orders:read` | No |
+| `create_order` | Create an order | `orders:write` | Yes |
+| `update_order` | Change an order that needs attention | `orders:write` | Yes |
+| `cancel_order` | Cancel an order that needs attention | `orders:write` | Yes |
+| `list_purchase_orders` | List purchase orders | `purchase_orders:read` | No |
+| `get_purchase_order` | Get a purchase order | `purchase_orders:read` | No |
+| `list_shipments` | List shipments | `shipments:read` | No |
+| `get_shipment` | Get a shipment | `shipments:read` | No |
+| `estimate_shipment` | Estimate shipping for a shipment from your stock | `shipments:read` | No |
+| `create_shipment` | Request a shipment from your stock | `shipments:write` | Yes |
+| `cancel_shipment` | Cancel a shipment you requested | `shipments:write` | Yes |
+| `confirm_shipment` | Confirm a shipment's freight quote | `shipments:write` | Yes |
+| `list_requests` | List sourcing and reorder requests | `requests:read` | No |
+| `get_request` | Get a sourcing or reorder request | `requests:read` | No |
+| `create_sourcing_request` | Ask us to source new products | `requests:write` | Yes |
+| `create_reorder_request` | Ask us to restock products at your agreed prices | `requests:write` | Yes |
+| `list_quotes` | List quotes | `quotes:read` | No |
+| `get_quote` | Get a quote | `quotes:read` | No |
