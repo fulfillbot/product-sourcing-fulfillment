@@ -2,7 +2,7 @@
   <img src="assets/social-preview.png" alt="Fulfillbot sourcing and fulfillment MCP server and AI agent skill for Claude, ChatGPT, Claude Code and Cursor" width="760">
 </p>
 
-<h1 align="center">Fulfillbot sourcing & fulfillment MCP server and AI skill</h1>
+<h1 align="center">Fulfillbot China sourcing & dropshipping MCP server and AI skill</h1>
 
 <p align="center">
   <a href="https://modelcontextprotocol.io"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-1B78D4"></a>
@@ -14,7 +14,7 @@
   <a href="https://github.com/fulfillbot/sourcing-fulfillment-mcp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/fulfillbot/sourcing-fulfillment-mcp?style=social"></a>
 </p>
 
-Connect your AI assistant to [Fulfillbot](https://fulfillbot.com) (fulfillbot.com), the product sourcing and order fulfillment service for online sellers. Ask Claude, ChatGPT, Claude Code or Cursor in plain words to check your stock, place dropshipping orders and follow your purchase orders and shipments.
+Connect your AI assistant to [Fulfillbot](https://fulfillbot.com) (fulfillbot.com), the China sourcing agent and fulfillment partner for online sellers, dropshippers, DTC brands and retail stores. Ask Claude, ChatGPT, Claude Code or Cursor in plain words to find suppliers, get quotes, check shipping options, and follow your purchase orders, stock and dropshipping orders.
 
 ⭐ **If this is useful to you, star the repo** to follow new tools and updates.
 
@@ -27,9 +27,15 @@ Connect your AI assistant to [Fulfillbot](https://fulfillbot.com) (fulfillbot.co
 | **ChatGPT** | Add a custom connector: `https://api.fulfillbot.com/mcp` |
 | **Cursor, VS Code and others** | See the [set-up guide](https://docs.fulfillbot.com/developers/mcp) |
 
-You need a Fulfillbot account with API access. [Sign up at fulfillbot.com](https://fulfillbot.com), then request API access in the portal under **Settings → API access**.
+No account needed to try it: ask about shipping options and how Fulfillbot works. To ask for quotes or follow your orders, sign in or create a free account when your assistant asks. New connections can view your data and submit sourcing requests; to place orders, request full access in **Settings → API access**.
 
 ## What you can ask
+
+> "Find me a supplier in China for 500 bamboo phone stands and ask for a quote."
+
+> "I run a gift shop and need 200 ceramic mugs with my logo. Can you get me a quote?"
+
+> "What shipping options do you have to Germany for a 0.5 kg parcel?" *(no account needed)*
 
 > "How much stock do I have of my best sellers, and which ones are running low?"
 
@@ -40,6 +46,28 @@ You need a Fulfillbot account with API access. [Sign up at fulfillbot.com](https
 > "Find me a supplier for 500 bamboo phone stands and send a sourcing request."
 
 > "Request a shipment of 300 units from my inventory to my warehouse in Los Angeles, and keep me posted on its status."
+
+## Our services
+
+**Who we work with**
+
+- Sellers looking for new products to sell
+- Businesses looking for reliable suppliers and factories in China
+- Dropshipping stores on Shopify and WooCommerce
+- DTC brands building their own label
+- Brick-and-mortar retail stores buying stock in bulk
+
+**What we do**
+
+- **Product sourcing:** we find suppliers in China and quote the products you want.
+- **Purchasing:** we place purchase orders and follow them to our warehouse.
+- **Quality inspection:** we check the goods when they arrive, with photos you can see.
+- **Warehousing:** we keep your inventory and ship from stock.
+- **Dropshipping and fulfillment:** we ship each store order straight to your customer, and send bulk shipments to your warehouse or shop.
+- **Print on demand (POD):** your designs printed on products, made to order.
+- **Custom branding and private label:** your logo on products and packaging, branded boxes and inserts.
+
+Quality inspection photos, POD and custom branding are managed in the [Fulfillbot portal](https://fulfillbot.com).
 
 ## What it can do
 

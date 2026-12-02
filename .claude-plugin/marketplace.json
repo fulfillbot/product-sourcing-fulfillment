@@ -5,13 +5,13 @@
     "url": "https://fulfillbot.com"
   },
   "metadata": {
-    "description": "Fulfillbot (fulfillbot.com) for Claude Code: product sourcing, inventory and order fulfillment skill and MCP server."
+    "description": "Fulfillbot (fulfillbot.com) for Claude Code: China sourcing, dropshipping, inventory and order fulfillment skill and MCP server."
   },
   "plugins": [
     {
       "name": "fulfillbot",
       "source": "./",
-      "description": "Source products, manage inventory and fulfill dropshipping and bulk orders from your Fulfillbot (fulfillbot.com) account. Includes the Fulfillbot sourcing and fulfillment skill and MCP server; sign in with your Fulfillbot account."
+      "description": "China sourcing and dropshipping from your Fulfillbot (fulfillbot.com) account. Find suppliers, ask for quotes, follow purchase orders and inventory, and fulfill dropshipping and bulk orders. Includes the Fulfillbot skill and MCP server."
     }
   ]
 }

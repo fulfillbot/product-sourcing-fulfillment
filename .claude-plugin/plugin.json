@@ -1,6 +1,6 @@
 {
   "name": "fulfillbot",
-  "description": "Source products, manage inventory and fulfill dropshipping and bulk orders from your Fulfillbot (fulfillbot.com) account. Includes the Fulfillbot sourcing and fulfillment skill and MCP server; sign in with your Fulfillbot account.",
+  "description": "China sourcing and dropshipping from your Fulfillbot (fulfillbot.com) account. Find suppliers, ask for quotes, follow purchase orders and inventory, and fulfill dropshipping and bulk orders. Includes the Fulfillbot skill and MCP server.",
   "author": {
     "name": "Fulfillbot",
     "url": "https://fulfillbot.com"
