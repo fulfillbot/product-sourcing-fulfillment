@@ -15,7 +15,7 @@
   <a href="https://github.com/fulfillbot/product-sourcing-fulfillment/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/fulfillbot/product-sourcing-fulfillment?style=social"></a>
 </p>
 
-Connect your AI assistant to [Fulfillbot](https://fulfillbot.com) (fulfillbot.com), the China sourcing agent and fulfillment partner for online sellers, dropshippers, DTC brands and retail stores. Ask Claude, ChatGPT, Claude Code or Cursor in plain words to find suppliers, get quotes, check shipping options, and follow your purchase orders, stock and dropshipping orders.
+**Fulfillbot MCP** is the official hosted [Model Context Protocol](https://modelcontextprotocol.io) server (`https://api.fulfillbot.com/mcp`) and AI agent skill for [Fulfillbot](https://fulfillbot.com) (fulfillbot.com), a China sourcing agent and fulfillment partner for online sellers, dropshippers, DTC brands and retail stores. It connects Claude, ChatGPT, Claude Code, Cursor and VS Code to product sourcing and quotes, purchase orders, quality inspection, warehousing, Amazon FBA prep, dropshipping and bulk fulfillment. It uses Streamable HTTP with OAuth sign-in (or an API key for developer tools) and has 30 tools, including 2 public tools that work without an account. The MCP server is free to use.
 
 ⭐ **If this is useful to you, star the repo** to follow new tools and updates.
 
@@ -26,7 +26,12 @@ Connect your AI assistant to [Fulfillbot](https://fulfillbot.com) (fulfillbot.co
 | **Claude Code** | `/plugin marketplace add fulfillbot/product-sourcing-fulfillment`, then `/plugin install fulfillbot@fulfillbot` |
 | **Claude and Claude Desktop** | Add a custom connector: `https://api.fulfillbot.com/mcp` |
 | **ChatGPT** | Add a custom connector: `https://api.fulfillbot.com/mcp` |
-| **Cursor, VS Code and others** | See the [set-up guide](https://docs.fulfillbot.com/developers/mcp) |
+| **Cursor** | [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=fulfillbot&config=eyJ1cmwiOiJodHRwczovL2FwaS5mdWxmaWxsYm90LmNvbS9tY3AifQ%3D%3D) |
+| **VS Code** | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_server-0098FF)](https://insiders.vscode.dev/redirect/mcp/install?name=fulfillbot&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//api.fulfillbot.com/mcp%22%7D) |
+| **Claude Code (MCP only)** | `claude mcp add --transport http fulfillbot https://api.fulfillbot.com/mcp` |
+| **Skill only (any agent)** | `npx skills add fulfillbot/product-sourcing-fulfillment` |
+
+The Cursor and VS Code buttons add the server with its public tools; to use your account there, add an API key as shown in [Install in detail](#cursor-vs-code-and-other-assistants).
 
 No account needed to try it: ask about shipping options and how Fulfillbot works. To ask for quotes or follow your orders, sign in or create a free account when your assistant asks. New connections can view your data and submit sourcing requests; to place orders, request full access in **Settings → API access**.
 
@@ -38,13 +43,15 @@ No account needed to try it: ask about shipping options and how Fulfillbot works
 
 > "What shipping options do you have to Germany for a 0.5 kg parcel?" *(no account needed)*
 
+> "I need 1,000 units labeled and packed for Amazon FBA. Can you ask Fulfillbot for a quote?"
+
 > "How much stock do I have of my best sellers, and which ones are running low?"
 
 > "Preview a dropshipping order for 2 units of SKU MY-RED to Austin, Texas, and tell me the shipping options and fees."
 
 > "Which of my purchase orders are still on the way, and when are they expected at the warehouse?"
 
-> "Find me a supplier for 500 bamboo phone stands and send a sourcing request."
+> "Map my Shopify SKU TEE-BLK-M to my Fulfillbot product so new orders ship automatically."
 
 > "Request a shipment of 300 units from my inventory to my warehouse in Los Angeles, and keep me posted on its status."
 
@@ -55,6 +62,7 @@ No account needed to try it: ask about shipping options and how Fulfillbot works
 - Sellers looking for new products to sell
 - Businesses looking for reliable suppliers and factories in China
 - Dropshipping stores on Shopify and WooCommerce
+- Amazon sellers who need FBA prep
 - DTC brands building their own label
 - Brick-and-mortar retail stores buying stock in bulk
 
@@ -65,19 +73,145 @@ No account needed to try it: ask about shipping options and how Fulfillbot works
 - **Quality inspection:** we check the goods when they arrive, with photos you can see.
 - **Warehousing:** we keep your inventory and ship from stock.
 - **Dropshipping and fulfillment:** we ship each store order straight to your customer, and send bulk shipments to your warehouse or shop.
+- **Amazon FBA prep:** we label, pack and bundle your goods to Amazon's requirements and ship them to Amazon fulfillment centers.
 - **Print on demand (POD):** your designs printed on products, made to order.
 - **Custom branding and private label:** your logo on products and packaging, branded boxes and inserts.
 
-Quality inspection photos, POD and custom branding are managed in the [Fulfillbot portal](https://fulfillbot.com).
+Quality inspection photos, POD, FBA prep details and custom branding are managed in the [Fulfillbot portal](https://fulfillbot.com).
 
-## What it can do
+## Tools
 
-- **Product sourcing and purchase orders**: follow sourcing requests, quotes and purchase orders, and submit new sourcing or reorder requests.
-- **Dropshipping and order fulfillment**: preview and place dropshipping orders, change or cancel them, and track fulfillment.
-- **Warehousing and inventory**: check products, stock in our warehouse and your wallet balance, and request bulk shipments.
-- **Stores and branding**: map the SKUs of your Shopify or WooCommerce store to your products. Custom branding (logo, packaging and inserts) is managed in the [Fulfillbot portal](https://fulfillbot.com).
+30 tools, one for each Fulfillbot API operation. Your assistant only sees the tools your access allows. Read tools never change anything; only the three tools marked below hold or charge your wallet. Full details for every tool are in the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
 
-See every tool and its permission in the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
+<!-- tools:start -->
+<details>
+<summary><b>Public (no account needed)</b> (2)</summary>
+
+| Tool | What it does | Permission | Wallet |
+|---|---|---|---|
+| `get_fulfillbot_overview` | About Fulfillbot | none (public) | — |
+| `estimate_shipping_options` | Estimate shipping options | none (public) | — |
+
+</details>
+
+<details>
+<summary><b>Sourcing requests and quotes</b> (6)</summary>
+
+| Tool | What it does | Permission | Wallet |
+|---|---|---|---|
+| `create_sourcing_request` | Ask us to source new products | `requests:write` | — |
+| `create_reorder_request` | Ask us to restock products at your agreed prices | `requests:write` | — |
+| `list_requests` | List sourcing and reorder requests | `requests:read` | — |
+| `get_request` | Get a sourcing or reorder request | `requests:read` | — |
+| `list_quotes` | List quotes | `quotes:read` | — |
+| `get_quote` | Get a quote | `quotes:read` | — |
+
+</details>
+
+<details>
+<summary><b>Purchase orders</b> (2)</summary>
+
+| Tool | What it does | Permission | Wallet |
+|---|---|---|---|
+| `list_purchase_orders` | List purchase orders | `purchase_orders:read` | — |
+| `get_purchase_order` | Get a purchase order | `purchase_orders:read` | — |
+
+</details>
+
+<details>
+<summary><b>Products and inventory</b> (4)</summary>
+
+| Tool | What it does | Permission | Wallet |
+|---|---|---|---|
+| `list_products` | List your products | `catalog:read` | — |
+| `get_product` | Get one of your products | `catalog:read` | — |
+| `list_inventory` | List your stock | `catalog:read` | — |
+| `create_sku_mapping` | Map your SKU to one of your products | `catalog:write` | — |
+
+</details>
+
+<details>
+<summary><b>Dropshipping orders</b> (6)</summary>
+
+| Tool | What it does | Permission | Wallet |
+|---|---|---|---|
+| `preview_order` | Check a new order without saving it | `orders:read` | — |
+| `create_order` | Create an order | `orders:write` | Holds the estimated fee; charged when the parcel is weighed |
+| `update_order` | Change an order that needs attention | `orders:write` | Holds the estimated fee |
+| `cancel_order` | Cancel an order that needs attention | `orders:write` | — |
+| `list_orders` | List orders | `orders:read` | — |
+| `get_order` | Get an order | `orders:read` | — |
+
+</details>
+
+<details>
+<summary><b>Bulk shipments from stock</b> (6)</summary>
+
+| Tool | What it does | Permission | Wallet |
+|---|---|---|---|
+| `estimate_shipment` | Estimate shipping for a shipment from your stock | `shipments:read` | — |
+| `create_shipment` | Request a shipment from your stock | `shipments:write` | — |
+| `confirm_shipment` | Confirm a shipment's freight quote | `shipments:write` | Charges the freight |
+| `cancel_shipment` | Cancel a shipment you requested | `shipments:write` | — |
+| `list_shipments` | List shipments | `shipments:read` | — |
+| `get_shipment` | Get a shipment | `shipments:read` | — |
+
+</details>
+
+<details>
+<summary><b>Wallet and account</b> (4)</summary>
+
+| Tool | What it does | Permission | Wallet |
+|---|---|---|---|
+| `get_wallet` | Get the wallet balance | `wallet:read` | — |
+| `list_wallet_ledger` | List wallet transactions | `wallet:read` | — |
+| `list_wallet_top_ups` | List top-ups | `wallet:read` | — |
+| `get_me` | Get the customer and API key for this request | any | — |
+
+</details>
+
+<!-- tools:end -->
+
+## Pricing and limits
+
+- **The MCP server is free.** Connecting an assistant, signing up and using the tools cost nothing, and there is no API subscription.
+- **You pay for the service itself:** product costs from your quotes, the shipping channel you choose, and handling and packing fees. Charges come from your prepaid Fulfillbot wallet, and every charge is listed in your wallet history. Prices and quotes are shown in your account, never guessed by the assistant.
+- **What charges your wallet:** placing or changing a dropshipping order holds the estimated shipping and handling fee, which is charged when the parcel is weighed, and confirming a bulk shipment's freight quote charges the freight. Everything else is free to call.
+- **Done in the portal, not by the assistant:** topping up your wallet, accepting a quote and paying for a purchase order.
+- **In ChatGPT,** placing and changing orders and confirming shipment quotes aren't available; do these in the portal.
+- **Rate limits** apply per account; see the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
+
+## How it fits with your store tools
+
+Fulfillbot works alongside your store, not instead of it.
+
+| | Your store platform (Shopify, WooCommerce and their MCP servers or apps) | Fulfillbot MCP |
+|---|---|---|
+| **Covers** | Storefront, product listings, prices, customers, marketing | Supply chain: finding suppliers in China, quotes, purchase orders, quality inspection, warehouse stock, dropshipping, Amazon FBA prep and bulk shipments |
+| **Orders** | Takes the customer's order | Ships it from our warehouse and sends tracking back to your store |
+| **Products** | Your listings and SKUs | Your sourced products and stock, mapped to your store SKUs |
+
+## FAQ
+
+### Can I use Fulfillbot MCP without an account?
+
+Yes, to try it. Two public tools work without signing in: `get_fulfillbot_overview` explains what Fulfillbot does and how pricing works, and `estimate_shipping_options` lists the shipping channels and delivery times to a country. Quotes, sourcing requests, stock and orders need a free Fulfillbot account; your assistant asks you to sign in the first time it needs one.
+
+### How much does the Fulfillbot MCP server cost?
+
+Nothing. The MCP server, the skill and signing up are free, with no API subscription. You pay only for the sourcing and fulfillment work itself (products, shipping and handling), from a prepaid wallet, at the prices shown in your quotes and account.
+
+### Is it safe to let Claude or ChatGPT place orders?
+
+Access is Read only by default, and you choose what the assistant can do when you sign in. Placing orders needs full API access, which you request separately. Every order must be previewed first, so you see the shipping and fees before it is placed, and idempotency keys stop a retry from creating an order twice. In ChatGPT, placing orders isn't available at all.
+
+### Does Fulfillbot work with Shopify, WooCommerce and Amazon FBA?
+
+Yes. Fulfillbot connects to Shopify and WooCommerce stores, imports their orders, ships them and sends tracking back. Through the MCP server your assistant can map your store SKUs to your products. For Amazon sellers we do FBA prep (labeling, packing and bundling to Amazon's requirements) and ship to Amazon fulfillment centers.
+
+### Which AI assistants are supported?
+
+Any MCP client that supports Streamable HTTP. Claude, Claude Desktop and ChatGPT connect with OAuth sign-in; Claude Code installs as a plugin with the skill included; Cursor and VS Code install with one click and use an API key from **Settings → API access** for account tools. The skill also works in any agent that reads `SKILL.md`.
 
 ## How it works
 
@@ -89,7 +223,7 @@ flowchart LR
     S["Fulfillbot skill<br/>(rules and workflows)"] -.-> B
 ```
 
-- **The MCP server** gives your assistant one tool for every Fulfillbot API endpoint.
+- **The MCP server** gives your assistant one tool for every Fulfillbot API operation, plus two public tools.
 - **The skill** teaches the assistant our rules: preview before ordering, idempotency keys, which actions charge your wallet, and how to handle errors.
 
 ## Safe by design
@@ -127,7 +261,25 @@ Add a custom connector with the server address `https://api.fulfillbot.com/mcp`,
 
 ### Cursor, VS Code and other assistants
 
-For Cline, see [`llms-install.md`](llms-install.md). Copy [`skills/fulfillbot-sourcing-fulfillment`](skills/fulfillbot-sourcing-fulfillment) into your assistant's skills folder, or give it the contents of `SKILL.md`. To connect the MCP server from Cursor, VS Code or another MCP client, see the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
+Use the install buttons in [Quick start](#quick-start), or add the server to your MCP config:
+
+```json
+{
+  "mcpServers": {
+    "fulfillbot": {
+      "url": "https://api.fulfillbot.com/mcp"
+    }
+  }
+}
+```
+
+In VS Code (`.vscode/mcp.json`), use `"servers"` instead of `"mcpServers"` and add `"type": "http"`. The public tools work as is. To use your account, create an API key in **Settings → API access** and add it as a header, `"headers": { "Authorization": "Bearer YOUR_KEY" }`; the [set-up guide](https://docs.fulfillbot.com/developers/mcp) has the full config for each tool. For Cline, see [`llms-install.md`](llms-install.md).
+
+For the skill, run `npx skills add fulfillbot/product-sourcing-fulfillment`, copy [`skills/fulfillbot-sourcing-fulfillment`](skills/fulfillbot-sourcing-fulfillment) into your assistant's skills folder, or give it the contents of `SKILL.md`.
+
+### Code examples
+
+[`examples/`](examples) has short TypeScript and Python programs that connect to the server and call a public tool, with no account needed.
 
 ## Feedback
 
