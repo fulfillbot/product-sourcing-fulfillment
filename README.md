@@ -10,6 +10,7 @@
   <a href="#claude-and-claude-desktop"><img alt="Works with Claude" src="https://img.shields.io/badge/works%20with-Claude-D97757"></a>
   <a href="#chatgpt"><img alt="Works with ChatGPT" src="https://img.shields.io/badge/works%20with-ChatGPT-10A37F"></a>
   <a href="#cursor-vs-code-and-other-assistants"><img alt="Works with Cursor" src="https://img.shields.io/badge/works%20with-Cursor-000000"></a>
+  <a href="https://glama.ai/mcp/connectors/com.fulfillbot/sourcing-fulfillment"><img alt="Fulfillbot MCP connector on Glama" src="https://glama.ai/mcp/connectors/com.fulfillbot/sourcing-fulfillment/badges/score.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://github.com/fulfillbot/sourcing-fulfillment-mcp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/fulfillbot/sourcing-fulfillment-mcp?style=social"></a>
 </p>
@@ -141,5 +142,7 @@ For account questions, contact us through [fulfillbot.com](https://fulfillbot.co
 - Fulfillbot: <https://fulfillbot.com>
 - MCP set-up guide and tools: <https://docs.fulfillbot.com/developers/mcp>
 - API documentation: <https://docs.fulfillbot.com>
+- Fulfillbot on Glama (tool quality score, try it in the browser): <https://glama.ai/mcp/connectors/com.fulfillbot/sourcing-fulfillment>
+- Fulfillbot in the official MCP Registry: <https://registry.modelcontextprotocol.io/v0.1/servers?search=com.fulfillbot/sourcing-fulfillment>
 
 [MIT](LICENSE)
