@@ -5,10 +5,10 @@
   "description": "China sourcing agent: suppliers, dropshipping, warehousing, QC, POD, private label. fulfillbot.com",
   "websiteUrl": "https://fulfillbot.com",
   "repository": {
-    "url": "https://github.com/fulfillbot/sourcing-fulfillment-mcp",
+    "url": "https://github.com/fulfillbot/product-sourcing-fulfillment",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",

@@ -12,7 +12,7 @@
   <a href="#cursor-vs-code-and-other-assistants"><img alt="Works with Cursor" src="https://img.shields.io/badge/works%20with-Cursor-000000"></a>
   <a href="https://glama.ai/mcp/connectors/com.fulfillbot/sourcing-fulfillment"><img alt="Fulfillbot MCP connector on Glama" src="https://glama.ai/mcp/connectors/com.fulfillbot/sourcing-fulfillment/badges/score.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
-  <a href="https://github.com/fulfillbot/sourcing-fulfillment-mcp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/fulfillbot/sourcing-fulfillment-mcp?style=social"></a>
+  <a href="https://github.com/fulfillbot/product-sourcing-fulfillment/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/fulfillbot/product-sourcing-fulfillment?style=social"></a>
 </p>
 
 Connect your AI assistant to [Fulfillbot](https://fulfillbot.com) (fulfillbot.com), the China sourcing agent and fulfillment partner for online sellers, dropshippers, DTC brands and retail stores. Ask Claude, ChatGPT, Claude Code or Cursor in plain words to find suppliers, get quotes, check shipping options, and follow your purchase orders, stock and dropshipping orders.
@@ -23,7 +23,7 @@ Connect your AI assistant to [Fulfillbot](https://fulfillbot.com) (fulfillbot.co
 
 | Assistant | How to connect |
 |---|---|
-| **Claude Code** | `/plugin marketplace add fulfillbot/sourcing-fulfillment-mcp`, then `/plugin install fulfillbot@fulfillbot` |
+| **Claude Code** | `/plugin marketplace add fulfillbot/product-sourcing-fulfillment`, then `/plugin install fulfillbot@fulfillbot` |
 | **Claude and Claude Desktop** | Add a custom connector: `https://api.fulfillbot.com/mcp` |
 | **ChatGPT** | Add a custom connector: `https://api.fulfillbot.com/mcp` |
 | **Cursor, VS Code and others** | See the [set-up guide](https://docs.fulfillbot.com/developers/mcp) |
@@ -106,7 +106,7 @@ flowchart LR
 Install the plugin, which adds the skill and the MCP server:
 
 ```
-/plugin marketplace add fulfillbot/sourcing-fulfillment-mcp
+/plugin marketplace add fulfillbot/product-sourcing-fulfillment
 /plugin install fulfillbot@fulfillbot
 ```
 
@@ -131,7 +131,7 @@ For Cline, see [`llms-install.md`](llms-install.md). Copy [`skills/fulfillbot-so
 
 ## Feedback
 
-Found a problem or have an idea for a new tool? [Open an issue](https://github.com/fulfillbot/sourcing-fulfillment-mcp/issues/new/choose). We read every one.
+Found a problem or have an idea for a new tool? [Open an issue](https://github.com/fulfillbot/product-sourcing-fulfillment/issues/new/choose). We read every one.
 
 `SKILL.md` is published from the Fulfillbot developer docs, so we don't merge pull requests here. If you'd like a change, open an issue and we'll make it at the source. The latest version is always at <https://docs.fulfillbot.com/skills/fulfillbot-sourcing-fulfillment/SKILL.md>.
 
