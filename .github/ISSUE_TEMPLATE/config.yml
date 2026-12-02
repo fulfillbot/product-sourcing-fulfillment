@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Account or order questions
+    url: https://fulfillbot.com
+    about: For questions about your Fulfillbot account, orders or billing, contact us through fulfillbot.com.
+  - name: MCP set-up guide
+    url: https://docs.fulfillbot.com/developers/mcp
+    about: How to connect each assistant, the full tool list and permissions.

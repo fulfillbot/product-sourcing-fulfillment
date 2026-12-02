@@ -1,0 +1,31 @@
+name: Bug report
+description: Something in the Fulfillbot MCP server, plugin or skill doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please don't paste API keys, access tokens or personal data.
+  - type: dropdown
+    id: assistant
+    attributes:
+      label: Assistant
+      options: [Claude, Claude Desktop, Claude Code, ChatGPT, Cursor, VS Code, Other]
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool name (if you know it)
+      placeholder: e.g. preview_order
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you asked, what you expected and what you got. Include the error code if there is one (for example order_not_editable).
+    validations:
+      required: true
+  - type: input
+    id: request-id
+    attributes:
+      label: Request ID (optional)
+      description: The X-Request-Id from an error helps us find the request.

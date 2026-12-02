@@ -1,0 +1,15 @@
+name: Tool or feature request
+description: Suggest a new tool, a better workflow or a change to the skill
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like your AI assistant to be able to do?
+      placeholder: e.g. "Show me which products need a reorder this week"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
