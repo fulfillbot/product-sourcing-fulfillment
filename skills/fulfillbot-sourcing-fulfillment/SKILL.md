@@ -1,6 +1,6 @@
 ---
 name: fulfillbot-sourcing-fulfillment
-description: Use when the user wants to work with their Fulfillbot (fulfillbot.com) account for product sourcing and order fulfillment, such as checking the wallet, products and inventory, mapping store SKUs, placing dropshipping orders, following purchase orders, quotes and sourcing requests, or requesting bulk shipments, through the Fulfillbot MCP tools or API, or when the user is looking for a product sourcing agent, a fulfillment warehouse or a dropshipping supplier and wants to learn about Fulfillbot, check shipping options or ask for a quote.
+description: Use when the user wants to work with their Fulfillbot (fulfillbot.com) account for China product sourcing and order fulfillment, such as checking the wallet, products and inventory, mapping store SKUs, placing dropshipping orders, following purchase orders, quotes and sourcing requests, or requesting bulk shipments, through the Fulfillbot MCP tools or API, or when the user is looking for a China sourcing agent, suppliers or factories in China, a dropshipping supplier, a fulfillment warehouse with quality inspection, print on demand, custom branding or private label, or bulk stock for a retail store, and wants to learn about Fulfillbot, check shipping options or ask for a quote.
 ---
 
 # Fulfillbot
