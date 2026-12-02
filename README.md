@@ -126,7 +126,7 @@ Add a custom connector with the server address `https://api.fulfillbot.com/mcp`,
 
 ### Cursor, VS Code and other assistants
 
-Copy [`skills/fulfillbot-sourcing-fulfillment`](skills/fulfillbot-sourcing-fulfillment) into your assistant's skills folder, or give it the contents of `SKILL.md`. To connect the MCP server from Cursor, VS Code or another MCP client, see the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
+For Cline, see [`llms-install.md`](llms-install.md). Copy [`skills/fulfillbot-sourcing-fulfillment`](skills/fulfillbot-sourcing-fulfillment) into your assistant's skills folder, or give it the contents of `SKILL.md`. To connect the MCP server from Cursor, VS Code or another MCP client, see the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
 
 ## Feedback
 
