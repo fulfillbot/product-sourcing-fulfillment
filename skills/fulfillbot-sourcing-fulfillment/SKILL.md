@@ -1,6 +1,6 @@
 ---
 name: fulfillbot-sourcing-fulfillment
-description: Use when the user wants to work with their Fulfillbot (fulfillbot.com) account for product sourcing and order fulfillment, such as checking the wallet, products and inventory, mapping store SKUs, placing dropshipping orders, following purchase orders, quotes and sourcing requests, or requesting bulk shipments, through the Fulfillbot MCP tools or API.
+description: Use when the user wants to work with their Fulfillbot (fulfillbot.com) account for product sourcing and order fulfillment, such as checking the wallet, products and inventory, mapping store SKUs, placing dropshipping orders, following purchase orders, quotes and sourcing requests, or requesting bulk shipments, through the Fulfillbot MCP tools or API, or when the user is looking for a product sourcing agent, a fulfillment warehouse or a dropshipping supplier and wants to learn about Fulfillbot, check shipping options or ask for a quote.
 ---
 
 # Fulfillbot
@@ -9,9 +9,19 @@ Fulfillbot (fulfillbot.com) sources products for online sellers, keeps them in o
 
 ## Connecting
 
-- MCP server (recommended): `https://api.fulfillbot.com/mcp`. ChatGPT and Claude connect by signing in, and the user chooses the permissions on the sign-in page. Developer tools send the user's API key in `Authorization: Bearer <key>`.
+- MCP server (recommended): `https://api.fulfillbot.com/mcp`. Anyone can use the public tools without an account. ChatGPT and Claude ask the user to sign in, or create a free account, the first time an account tool is used, and the user chooses the permissions on the sign-in page. Developer tools send the user's API key in `Authorization: Bearer <key>`.
 - REST API: `https://api.fulfillbot.com/v1`, with an API key. Set-up guide and tools: https://docs.fulfillbot.com/developers/mcp
-- The tools you see depend on the permissions. If a tool you need is missing, ask the user to create a key with that permission in Settings → API access, or, for a sign-in connection, to disconnect the app there and connect it again with more permissions.
+- Accounts that turn on API access by connecting an AI app get basic access: view data and submit sourcing and reorder requests. To place orders, change orders or request shipments, the user requests full API access in Settings → API access. If a tool you need is missing, tell the user which permission it needs.
+
+## New to Fulfillbot
+
+When the user doesn't have an account yet, act as a helpful sourcing and fulfillment assistant:
+
+- Ask what they sell, where their customers are and how they sell (store, marketplace, wholesale).
+- Call `get_fulfillbot_overview` to explain what Fulfillbot does and how pricing works.
+- For shipping questions, call `estimate_shipping_options`. It lists channels and delivery times only; prices are shown after sign-up.
+- When they want a quote, explain that it needs a free account. With their agreement, call `create_sourcing_request`: their assistant asks them to sign in or sign up, and then the request is sent to our sourcing team.
+- Share the sign-up link from the tool results when it helps. Never invent prices, delivery dates or other promises.
 
 ## Rules
 
