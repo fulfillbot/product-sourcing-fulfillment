@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://modelcontextprotocol.io"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-1B78D4"></a>
   <a href="#claude-code"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757"></a>
-  <a href="#claude-and-claude-desktop"><img alt="Works with Claude" src="https://img.shields.io/badge/works%20with-Claude-D97757"></a>
+  <a href="https://claude.ai/directory/fulfillbot"><img alt="Fulfillbot in the Claude directory" src="https://img.shields.io/badge/Claude-directory-D97757"></a>
   <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b14c7badf9481919cb81ee9836ef108"><img alt="Fulfillbot in the ChatGPT plugin directory" src="https://img.shields.io/badge/ChatGPT-plugin%20directory-10A37F"></a>
   <a href="#cursor-vs-code-and-other-assistants"><img alt="Works with Cursor" src="https://img.shields.io/badge/works%20with-Cursor-000000"></a>
   <a href="https://glama.ai/mcp/connectors/com.fulfillbot/sourcing-fulfillment"><img alt="Fulfillbot MCP connector on Glama" src="https://glama.ai/mcp/connectors/com.fulfillbot/sourcing-fulfillment/badges/score.svg"></a>
@@ -24,7 +24,7 @@
 | Assistant | How to connect |
 |---|---|
 | **Claude Code** | `/plugin marketplace add fulfillbot/product-sourcing-fulfillment`, then `/plugin install fulfillbot@fulfillbot` |
-| **Claude and Claude Desktop** | Add a custom connector: `https://api.fulfillbot.com/mcp` |
+| **Claude and Claude Desktop** | [Add Fulfillbot from the Claude directory](https://claude.ai/directory/fulfillbot) |
 | **ChatGPT** | [Add Fulfillbot from the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b14c7badf9481919cb81ee9836ef108) |
 | **Cursor** | [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=fulfillbot&config=eyJ1cmwiOiJodHRwczovL2FwaS5mdWxmaWxsYm90LmNvbS9tY3AifQ%3D%3D) |
 | **VS Code** | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_server-0098FF)](https://insiders.vscode.dev/redirect/mcp/install?name=fulfillbot&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//api.fulfillbot.com/mcp%22%7D) |
@@ -252,7 +252,7 @@ Prefer an API key instead of signing in? See [Connect a developer tool](https://
 
 ### Claude and Claude Desktop
 
-1. Add a custom connector with the server address `https://api.fulfillbot.com/mcp`, then sign in with your Fulfillbot account and choose the access.
+1. Open [Fulfillbot in the Claude directory](https://claude.ai/directory/fulfillbot), or go to **Customize → Connectors** in Claude and search for Fulfillbot, and add it. Ask about shipping options right away; when you ask for a quote or your orders, Claude asks you to sign in with your Fulfillbot account and choose the access. You can also add a custom connector with the server address `https://api.fulfillbot.com/mcp`.
 2. [Download the skill](https://docs.fulfillbot.com/skills/fulfillbot-sourcing-fulfillment.zip) and upload the zip as a custom skill in Claude's settings.
 
 ### ChatGPT
@@ -295,6 +295,7 @@ For account questions, contact us through [fulfillbot.com](https://fulfillbot.co
 - MCP set-up guide and tools: <https://docs.fulfillbot.com/developers/mcp>
 - API documentation: <https://docs.fulfillbot.com>
 - Fulfillbot in the ChatGPT plugin directory: <https://chatgpt.com/plugins/plugin_asdk_app_6b14c7badf9481919cb81ee9836ef108>
+- Fulfillbot in the Claude directory: <https://claude.ai/directory/fulfillbot>
 - Fulfillbot on Glama (tool quality score, try it in the browser): <https://glama.ai/mcp/connectors/com.fulfillbot/sourcing-fulfillment>
 - Fulfillbot in the official MCP Registry: <https://registry.modelcontextprotocol.io/v0.1/servers?search=com.fulfillbot/sourcing-fulfillment>
 
