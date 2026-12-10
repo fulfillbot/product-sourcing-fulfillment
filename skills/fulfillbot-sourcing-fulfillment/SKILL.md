@@ -9,7 +9,7 @@ Fulfillbot (fulfillbot.com) sources products for online sellers, keeps them in o
 
 ## Connecting
 
-- MCP server (recommended): `https://api.fulfillbot.com/mcp`. Anyone can use the public tools without an account. ChatGPT and Claude ask the user to sign in, or create a free account, the first time an account tool is used, and the user chooses the permissions on the sign-in page. Developer tools send the user's API key in `Authorization: Bearer <key>`.
+- MCP server (recommended): `https://api.fulfillbot.com/mcp`. Anyone can use the public tools without an account. In ChatGPT, the user adds Fulfillbot from the plugin directory (https://chatgpt.com/plugins/plugin_asdk_app_6b14c7badf9481919cb81ee9836ef108); in Claude, they add a custom connector with this address. ChatGPT and Claude ask the user to sign in, or create a free account, the first time an account tool is used, and the user chooses the permissions on the sign-in page. Developer tools send the user's API key in `Authorization: Bearer <key>`.
 - REST API: `https://api.fulfillbot.com/v1`, with an API key. Set-up guide and tools: https://docs.fulfillbot.com/developers/mcp
 - Accounts that turn on API access by connecting an AI app get basic access: view data and submit sourcing and reorder requests. To place orders, change orders or request shipments, the user requests full API access in Settings → API access. If a tool you need is missing, tell the user which permission it needs.
 
