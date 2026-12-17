@@ -15,7 +15,7 @@
   <a href="https://github.com/fulfillbot/product-sourcing-fulfillment/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/fulfillbot/product-sourcing-fulfillment?style=social"></a>
 </p>
 
-**Fulfillbot MCP** is the official hosted [Model Context Protocol](https://modelcontextprotocol.io) server (`https://api.fulfillbot.com/mcp`) and AI agent skill for [Fulfillbot](https://fulfillbot.com) (fulfillbot.com), a China sourcing agent and fulfillment partner for online sellers, dropshippers, DTC brands and retail stores. It connects Claude, ChatGPT, Claude Code, Cursor and VS Code to product sourcing and quotes, purchase orders, quality inspection, warehousing, Amazon FBA prep, dropshipping and bulk fulfillment. It uses Streamable HTTP with OAuth sign-in (or an API key for developer tools) and has 30 tools, including 2 public tools that work without an account. The MCP server is free to use.
+**Fulfillbot MCP** is the official hosted [Model Context Protocol](https://modelcontextprotocol.io) server (`https://api.fulfillbot.com/mcp`) and AI agent skill for [Fulfillbot](https://fulfillbot.com) (fulfillbot.com), a China sourcing agent and fulfillment partner for online sellers, dropshippers, DTC brands and retail stores. It connects Claude, ChatGPT, Claude Code, Cursor and VS Code to product sourcing and quotes, purchase orders, quality inspection, warehousing, Amazon FBA prep, dropshipping and bulk fulfillment. It uses Streamable HTTP with OAuth sign-in (or an API key for developer tools) and has 35 tools, including 2 public tools that work without an account. The MCP server is free to use.
 
 ⭐ **If this is useful to you, star the repo** to follow new tools and updates.
 
@@ -81,7 +81,7 @@ Quality inspection photos, POD, FBA prep details and custom branding are managed
 
 ## Tools
 
-30 tools, one for each Fulfillbot API operation. Your assistant only sees the tools your access allows. Read tools never change anything; only the three tools marked below hold or charge your wallet. Full details for every tool are in the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
+35 tools, one for each Fulfillbot API operation. Your assistant only sees the tools your access allows. Read tools never change anything; only the three tools marked below hold or charge your wallet. Full details for every tool are in the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
 
 <!-- tools:start -->
 <details>
@@ -167,6 +167,19 @@ Quality inspection photos, POD, FBA prep details and custom branding are managed
 | `list_wallet_ledger` | List wallet transactions | `wallet:read` | — |
 | `list_wallet_top_ups` | List top-ups | `wallet:read` | — |
 | `get_me` | Get the customer and API key for this request | any | — |
+
+</details>
+
+<details>
+<summary><b>Other</b> (5)</summary>
+
+| Tool | What it does | Permission | Wallet |
+|---|---|---|---|
+| `accept_quote` | Accept a quote's prices | `quotes:write` | — |
+| `cancel_request` | Withdraw a request | `requests:write` | — |
+| `decline_quote` | Decline a quote | `quotes:write` | — |
+| `place_quote_order` | Create a purchase order from a quote | `quotes:write` | — |
+| `search_help_center` | Search the help center | any | — |
 
 </details>
 
