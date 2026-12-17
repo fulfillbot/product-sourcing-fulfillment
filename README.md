@@ -15,7 +15,7 @@
   <a href="https://github.com/fulfillbot/product-sourcing-fulfillment/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/fulfillbot/product-sourcing-fulfillment?style=social"></a>
 </p>
 
-**Fulfillbot MCP** is the official hosted [Model Context Protocol](https://modelcontextprotocol.io) server (`https://api.fulfillbot.com/mcp`) and AI agent skill for [Fulfillbot](https://fulfillbot.com) (fulfillbot.com), a China sourcing agent and fulfillment partner for online sellers, dropshippers, DTC brands and retail stores. It connects Claude, ChatGPT, Claude Code, Cursor and VS Code to product sourcing and quotes, purchase orders, quality inspection, warehousing, Amazon FBA prep, dropshipping and bulk fulfillment. It uses Streamable HTTP with OAuth sign-in (or an API key for developer tools) and has 35 tools, including 2 public tools that work without an account. The MCP server is free to use.
+**Fulfillbot MCP** is the official hosted [Model Context Protocol](https://modelcontextprotocol.io) server (`https://api.fulfillbot.com/mcp`) and AI agent skill for [Fulfillbot](https://fulfillbot.com) (fulfillbot.com), a China sourcing agent and fulfillment partner for online sellers, dropshippers, DTC brands and retail stores. It connects Claude, ChatGPT, Claude Code, Cursor and VS Code to product sourcing and quotes, purchase orders, quality inspection, warehousing, Amazon FBA prep, dropshipping and bulk fulfillment. It uses Streamable HTTP with OAuth sign-in (or an API key for developer tools) and has 35 tools, including 3 public tools that work without an account. The MCP server is free to use.
 
 ⭐ **If this is useful to you, star the repo** to follow new tools and updates.
 
@@ -33,7 +33,7 @@
 
 The Cursor and VS Code buttons add the server with its public tools; to use your account there, add an API key as shown in [Install in detail](#cursor-vs-code-and-other-assistants).
 
-No account needed to try it: ask about shipping options and how Fulfillbot works. To ask for quotes or follow your orders, sign in or create a free account when your assistant asks. New connections can view your data and submit sourcing requests; to place orders, request full access in **Settings → API access**.
+No account needed to try it: ask about shipping options, how Fulfillbot works and how to do something in the Fulfillbot portal. To ask for quotes or follow your orders, sign in or create a free account when your assistant asks. New connections can view your data, submit and withdraw sourcing requests, and accept or decline quotes; to place dropshipping orders and shipments, request full access in **Settings → API access**.
 
 ## What you can ask
 
@@ -52,6 +52,14 @@ No account needed to try it: ask about shipping options and how Fulfillbot works
 > "Which of my purchase orders are still on the way, and when are they expected at the warehouse?"
 
 > "Map my Shopify SKU TEE-BLK-M to my Fulfillbot product so new orders ship automatically."
+
+> "How do I connect my Shopify store to Fulfillbot?" *(no account needed)*
+
+> "Show me the quote for my bamboo phone stands. If the price is under $2 a unit, accept it."
+
+> "Has my latest dropshipping order been delivered? Show me the tracking updates."
+
+> "Which of my orders are unpaid, and how much do I need to pay for them?"
 
 > "Request a shipment of 300 units from my inventory to my warehouse in Los Angeles, and keep me posted on its status."
 
@@ -81,30 +89,35 @@ Quality inspection photos, POD, FBA prep details and custom branding are managed
 
 ## Tools
 
-35 tools, one for each Fulfillbot API operation. Your assistant only sees the tools your access allows. Read tools never change anything; only the three tools marked below hold or charge your wallet. Full details for every tool are in the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
+35 tools, one for each Fulfillbot API operation. Your assistant only sees the tools your access allows. Read tools never change anything; only the three tools marked below hold or charge your wallet. Creating a purchase order from a quote charges nothing: the purchase order waits for your payment in the portal. Full details for every tool are in the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
 
 <!-- tools:start -->
 <details>
-<summary><b>Public (no account needed)</b> (2)</summary>
+<summary><b>Public (no account needed)</b> (3)</summary>
 
 | Tool | What it does | Permission | Wallet |
 |---|---|---|---|
 | `get_fulfillbot_overview` | About Fulfillbot | none (public) | — |
 | `estimate_shipping_options` | Estimate shipping options | none (public) | — |
+| `search_help_center` | Search the help center | none (public) | — |
 
 </details>
 
 <details>
-<summary><b>Sourcing requests and quotes</b> (6)</summary>
+<summary><b>Sourcing requests and quotes</b> (10)</summary>
 
 | Tool | What it does | Permission | Wallet |
 |---|---|---|---|
 | `create_sourcing_request` | Ask us to source new products | `requests:write` | — |
 | `create_reorder_request` | Ask us to restock products at your agreed prices | `requests:write` | — |
+| `cancel_request` | Withdraw a request | `requests:write` | — |
 | `list_requests` | List sourcing and reorder requests | `requests:read` | — |
 | `get_request` | Get a sourcing or reorder request | `requests:read` | — |
 | `list_quotes` | List quotes | `quotes:read` | — |
 | `get_quote` | Get a quote | `quotes:read` | — |
+| `accept_quote` | Accept a quote's prices | `quotes:write` | — |
+| `place_quote_order` | Create a purchase order from a quote | `quotes:write` | — |
+| `decline_quote` | Decline a quote | `quotes:write` | — |
 
 </details>
 
@@ -170,19 +183,6 @@ Quality inspection photos, POD, FBA prep details and custom branding are managed
 
 </details>
 
-<details>
-<summary><b>Other</b> (5)</summary>
-
-| Tool | What it does | Permission | Wallet |
-|---|---|---|---|
-| `accept_quote` | Accept a quote's prices | `quotes:write` | — |
-| `cancel_request` | Withdraw a request | `requests:write` | — |
-| `decline_quote` | Decline a quote | `quotes:write` | — |
-| `place_quote_order` | Create a purchase order from a quote | `quotes:write` | — |
-| `search_help_center` | Search the help center | any | — |
-
-</details>
-
 <!-- tools:end -->
 
 ## Pricing and limits
@@ -190,8 +190,8 @@ Quality inspection photos, POD, FBA prep details and custom branding are managed
 - **The MCP server is free.** Connecting an assistant, signing up and using the tools cost nothing, and there is no API subscription.
 - **You pay for the service itself:** product costs from your quotes, the shipping channel you choose, and handling and packing fees. Charges come from your prepaid Fulfillbot wallet, and every charge is listed in your wallet history. Prices and quotes are shown in your account, never guessed by the assistant.
 - **What charges your wallet:** placing or changing a dropshipping order holds the estimated shipping and handling fee, which is charged when the parcel is weighed, and confirming a bulk shipment's freight quote charges the freight. Everything else is free to call.
-- **Done in the portal, not by the assistant:** topping up your wallet, accepting a quote and paying for a purchase order.
-- **In ChatGPT,** placing and changing orders and confirming shipment quotes aren't available; do these in the portal.
+- **Done in the portal, not by the assistant:** topping up your wallet and paying for purchase orders, unpaid orders and shipments. Your assistant can accept or decline a quote and create the purchase order from it; paying stays in the portal.
+- **In ChatGPT,** placing and changing orders, confirming shipment quotes and creating a purchase order from a quote aren't available; do these in the portal.
 - **Rate limits** apply per account; see the [set-up guide](https://docs.fulfillbot.com/developers/mcp).
 
 ## How it fits with your store tools
@@ -208,7 +208,7 @@ Fulfillbot works alongside your store, not instead of it.
 
 ### Can I use Fulfillbot MCP without an account?
 
-Yes, to try it. Two public tools work without signing in: `get_fulfillbot_overview` explains what Fulfillbot does and how pricing works, and `estimate_shipping_options` lists the shipping channels and delivery times to a country. Quotes, sourcing requests, stock and orders need a free Fulfillbot account; your assistant asks you to sign in the first time it needs one.
+Yes, to try it. Three public tools work without signing in: `get_fulfillbot_overview` explains what Fulfillbot does and how pricing works, `estimate_shipping_options` lists the shipping channels and delivery times to a country, and `search_help_center` finds step-by-step guides for the Fulfillbot portal in our help center. Quotes, sourcing requests, stock and orders need a free Fulfillbot account; your assistant asks you to sign in the first time it needs one.
 
 ### How much does the Fulfillbot MCP server cost?
 
@@ -236,14 +236,15 @@ flowchart LR
     S["Fulfillbot skill<br/>(rules and workflows)"] -.-> B
 ```
 
-- **The MCP server** gives your assistant one tool for every Fulfillbot API operation, plus two public tools.
-- **The skill** teaches the assistant our rules: preview before ordering, idempotency keys, which actions charge your wallet, and how to handle errors.
+- **The MCP server** gives your assistant one tool for every Fulfillbot API operation, plus three public tools.
+- **The skill** teaches the assistant our rules: preview before ordering, idempotency keys, which actions charge your wallet, how to handle errors, and to answer how-to questions from our help center instead of guessing.
 
 ## Safe by design
 
 - **You choose the access.** When you sign in, you choose what the app can do; **Read only** is selected by default.
 - **Orders need a preview first.** The assistant must preview an order and show you the shipping and fees before it can place it.
-- **Retries never double-charge.** Write tools use idempotency keys, so a retry never creates an order twice.
+- **Retries never double-charge.** Write tools use idempotency keys, so a retry never creates an order or a purchase order twice.
+- **The assistant asks before it acts.** It confirms with you before any tool that changes data, such as accepting a quote or withdrawing a request.
 - **Disconnect at any time.** Connected apps are listed under **Connected AI apps** in **Settings → API access**. Select **Disconnect** to remove an app's access at once.
 
 ## Install in detail
